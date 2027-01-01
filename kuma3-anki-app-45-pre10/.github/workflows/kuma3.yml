@@ -1,0 +1,324 @@
+name: kuma3 build
+
+on:
+  push:
+    branches: [rwkv, 'dev/**']
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: also run the core tests and the app unit tests (dev/ branches)
+        type: boolean
+        default: false
+      only:
+        description: with tests, only the app unit tests matching this one Gradle --tests pattern (skips the core tests)
+        type: string
+        default: ''
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kuma3-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    if: github.repository == 'Pedrubik2000/kuma3-anki-app'
+    runs-on: ubuntu-24.04  # pinned: ubuntu-latest moves to Ubuntu 26 from 2026-10-19; v22 built on 24.04
+    timeout-minutes: 180
+    outputs:
+      skip: ${{ steps.new.outputs.skip }}
+      app_sha: ${{ steps.new.outputs.app_sha }}
+    env:
+      ANDROID_ARCH: arm64
+      SKIP_ROBOLECTRIC: '1'
+      NDK_VERSION: 29.0.14206865
+      DEV: ${{ startsWith(github.ref, 'refs/heads/dev/') }}
+    steps:
+      - name: App source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          path: Anki-Android
+          persist-credentials: false
+
+      - name: Backend and core source (rwkv)
+        run: |
+          url=https://github.com/Pedrubik2000/kuma3-anki-backend.git
+          branch=rwkv
+          if [ "$DEV" = true ] && git ls-remote --exit-code --heads $url "$GITHUB_REF_NAME" > /dev/null; then branch=$GITHUB_REF_NAME; fi
+          git clone -q --depth 1 -b $branch $url Anki-Android-Backend
+          git -C Anki-Android-Backend submodule update -q --init --depth 1 anki
+          git -C Anki-Android-Backend/anki submodule update -q --init --depth 1 ftl/core-repo ftl/qt-repo
+          echo "APP_SHA=$(git -C Anki-Android rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "BACKEND_SHA=$(git -C Anki-Android-Backend rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "CORE_SHA=$(git -C Anki-Android-Backend/anki rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Anything new? (hourly runs)
+        id: new
+        env:
+          GH_TOKEN: ${{ github.token }} # read-only here
+        run: |
+          skip=0
+          if [ "${{ github.event_name }}" = schedule ]; then
+            body=$(gh release view kuma3-dev --repo "$GITHUB_REPOSITORY" --json body --jq .body 2>/dev/null || true)
+            if grep -q "$APP_SHA" <<< "$body" && grep -q "$BACKEND_SHA" <<< "$body"; then skip=1; fi
+          fi
+          if [[ "$GITHUB_REF" == refs/tags/* ]] && gh release view "${GITHUB_REF#refs/tags/}" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then skip=1; fi
+          echo "SKIP=$skip" >> "$GITHUB_ENV"
+          printf 'skip=%s\napp_sha=%s\n' "$skip" "$APP_SHA" >> "$GITHUB_OUTPUT"
+          echo "app $APP_SHA, backend $BACKEND_SHA, core $CORE_SHA; skip=$skip"
+
+      - name: Java 21
+        if: env.SKIP != '1'
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Rust cache
+        id: rust-cache
+        if: env.SKIP != '1'
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+            ~/.cargo/registry
+            ~/.cargo/git
+            Anki-Android-Backend/target
+            Anki-Android-Backend/anki/out
+          key: kuma3-rust2-${{ hashFiles('Anki-Android-Backend/Cargo.lock', 'Anki-Android-Backend/anki/Cargo.lock') }}-${{ env.CORE_SHA }}
+          restore-keys: |
+            kuma3-rust2-${{ hashFiles('Anki-Android-Backend/Cargo.lock', 'Anki-Android-Backend/anki/Cargo.lock') }}-
+            kuma3-rust2-
+
+      - name: Rust 1.97.1, cargo-ndk, n2
+        if: env.SKIP != '1'
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal --target aarch64-linux-android
+          rustup default 1.97.1
+          command -v cargo-ndk >/dev/null || cargo install cargo-ndk@4.1.2
+          command -v n2 >/dev/null || cargo install --git https://github.com/evmar/n2.git --rev 53ec691df749277104d1d4201a344fe4243d6d0a
+
+      - name: Android SDK packages and NDK
+        if: env.SKIP != '1'
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0" "ndk;$NDK_VERSION" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          printf 'sdk.dir=%s\nlocal_backend=true\n' "$ANDROID_HOME" > Anki-Android/local.properties
+
+      - name: Gradle cache
+        if: env.SKIP != '1'
+        uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+
+      - name: Maven Central through Google's mirror (dev runs; Central answers 429 to runners)
+        if: env.SKIP != '1' && env.DEV == 'true'
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/central-mirror.gradle << 'EOF'
+          def mirror = { r ->
+              if (r instanceof MavenArtifactRepository && r.url.toString().startsWith('https://repo.maven.apache.org/maven2')) {
+                  r.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+              }
+          }
+          beforeSettings { s ->
+              s.pluginManagement.repositories.all(mirror)
+              s.dependencyResolutionManagement.repositories.all(mirror)
+          }
+          allprojects { repositories.all(mirror); buildscript.repositories.all(mirror) }
+          EOF
+
+      - name: Backend (Rust and web pages)
+        if: env.SKIP != '1'
+        working-directory: Anki-Android-Backend
+        env:
+          ANDROID_RUSTFLAGS: --remap-path-prefix=/home/runner=/build
+        run: |
+          RELEASE=1 cargo run -p build_rust
+          ./gradlew --stop
+
+      - name: Save the Rust cache
+        if: env.SKIP != '1' && env.DEV != 'true' && steps.rust-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+            ~/.cargo/registry
+            ~/.cargo/git
+            Anki-Android-Backend/target
+            Anki-Android-Backend/anki/out
+          key: kuma3-rust2-${{ hashFiles('Anki-Android-Backend/Cargo.lock', 'Anki-Android-Backend/anki/Cargo.lock') }}-${{ env.CORE_SHA }}
+
+      - name: Signing key
+        if: env.SKIP != '1'
+        env:
+          KEYSTORE: ${{ secrets.KUMA3_KEYSTORE_BASE64 }}
+          DEBUG_KEYSTORE: ${{ secrets.KUMA3_DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ "$DEV" = true ]; then base64 -d <<< "$DEBUG_KEYSTORE" > "$RUNNER_TEMP/kuma3-debug.keystore"
+          else base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/kuma3-release.jks"; fi
+
+      - name: APKs
+        if: env.SKIP != '1'
+        timeout-minutes: 40
+        working-directory: Anki-Android
+        env:
+          KEYSTOREPATH: ${{ runner.temp }}/kuma3-release.jks
+          KEYSTOREPWD: ${{ secrets.KUMA3_KEYSTORE_PASSWORD }}
+          KEYPWD: ${{ secrets.KUMA3_KEYSTORE_PASSWORD }}
+          KEYALIAS: kuma3
+        run: |
+          [[ "$GITHUB_REF" == refs/tags/v* ]] && export KUMA3_RELEASE=${GITHUB_REF#refs/tags/}
+          tasks=":AnkiDroid:assembleFullRelease -PabiFilter=arm64-v8a"
+          [ "$DEV" = true ] && tasks=":AnkiDroid:assembleFullDebug :AnkiDroid:lintVitalFullRelease -PabiFilter=arm64-v8a"
+          timeout 20m ./gradlew $tasks || { echo "::warning::Gradle hung or failed, building again in 2 min"; ./gradlew --stop; sleep 120; ./gradlew $tasks; }
+
+      - name: Check and name the APK
+        if: env.SKIP != '1'
+        run: |
+          mkdir out
+          apk=out/kuma3-anki-arm64.apk
+          cert=fb899450de9dfae6350d5147a07bd67f663a673040eb3aca1301ca4d054a0154
+          built=Anki-Android/AnkiDroid/build/outputs/apk/full/release/AnkiDroid-full-arm64-v8a-release.apk
+          if [ "$DEV" = true ]; then
+            apk=out/kuma3-anki-debug-arm64.apk
+            cert=33e879992202debe802aeb31d0f65ea9de3e7568058895c2183738a481e35ed6
+            built=Anki-Android/AnkiDroid/build/outputs/apk/full/debug/AnkiDroid-full-arm64-v8a-debug.apk
+          fi
+          cp $built $apk
+          signer="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          if [ "$DEV" = true ]; then
+            "$signer" sign --ks "$RUNNER_TEMP/kuma3-debug.keystore" --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android "$apk"
+          fi
+          paths=$(unzip -p "$apk" lib/arm64-v8a/librsdroid.so | strings -a | grep -c '/home/' || true)
+          echo "$apk: $paths home paths"
+          [ "$paths" = 0 ] || { echo "::error::$apk contains /home/ paths"; exit 1; }
+          "$signer" verify --print-certs "$apk" | grep -E 'DN|SHA-256'
+          "$signer" verify --print-certs "$apk" | grep -q "$cert"
+          (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Forget the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/kuma3-release.jks" "$RUNNER_TEMP/kuma3-debug.keystore"
+
+      - name: Release notes
+        if: env.SKIP != '1' && env.DEV != 'true'
+        run: |
+          source_lines() {
+            echo "**Source** (exact commits):"
+            echo "- app: Pedrubik2000/kuma3-anki-app@$APP_SHA"
+            echo "- backend: Pedrubik2000/kuma3-anki-backend@$BACKEND_SHA"
+            echo "- core: Pedrubik2000/kuma3-anki-core@$CORE_SHA"
+            echo
+            echo "SHA-256:"
+            echo '```'
+            cat out/SHA256SUMS.txt
+            echo '```'
+          }
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag=${GITHUB_REF#refs/tags/}
+            notes=Anki-Android/kuma3/release-notes/kuma3-${tag#v}.md
+            [ -f "$notes" ] || { echo "::error::missing $notes"; exit 1; }
+            if [[ "$tag" == *-pre* ]]; then
+              { echo "**Test release.** In-app updates and Obtainium (unless \"Include prereleases\" is on) skip it. It installs over the current release and keeps your collection."
+                echo; cat "$notes"; echo; source_lines; } > notes.md
+              exit 0
+            fi
+            template=Anki-Android/kuma3/release-template.md
+            part() { awk -v es="$2" '/^<!-- es -->$/ { seen = 1; next } seen == es' "$1"; }
+            { part "$notes" 0; echo; part "$template" 0; echo; echo "---"; echo
+              part "$notes" 1; echo; part "$template" 1; echo; source_lines; } > notes.md
+          else
+            {
+              echo "Development build: the newest code, for trying things out. It changes with every push."
+              echo "For the release, see Latest."
+              echo
+              source_lines
+            } > notes.md
+          fi
+
+      - name: Test APK for the devices
+        if: env.DEV == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: debug
+          path: out/
+          retention-days: 7
+
+      - name: Commits of the test APK
+        if: env.DEV == 'true'
+        run: |
+          echo "app $APP_SHA" > shas.txt
+          echo "backend $BACKEND_SHA" >> shas.txt
+          echo "core $CORE_SHA" >> shas.txt
+
+      - name: Commits for the push gate
+        if: env.DEV == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: shas
+          path: shas.txt
+          retention-days: 30
+
+      - name: Core tests and app unit tests
+        if: env.SKIP != '1' && env.DEV == 'true' && inputs.tests
+        timeout-minutes: 90
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          [ -n "$ONLY" ] || (cd Anki-Android-Backend/anki && cargo test -p anki --lib)
+          cd Anki-Android-Backend
+          (unset SKIP_ROBOLECTRIC; RUNNING_FROM_GRADLE=1 cargo run -p build_rust)
+          ./gradlew :rsdroid-testing:jar
+          cd ../Anki-Android
+          t=(:AnkiDroid:testFullDebugUnitTest -PabiFilter=arm64-v8a --max-workers=2)
+          [ -n "$ONLY" ] && t+=(--tests "$ONLY")
+          ./gradlew "${t[@]}" || { echo "::warning::unit tests failed or could not download, again in 2 min"; sleep 120; ./gradlew "${t[@]}"; }
+
+      - name: Hand the APKs to the publish job
+        if: env.SKIP != '1' && env.DEV != 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: release
+          path: |
+            out/
+            notes.md
+          retention-days: 3
+
+  publish:
+    needs: build
+    if: needs.build.outputs.skip != '1' && !startsWith(github.ref, 'refs/heads/dev/')
+    runs-on: ubuntu-24.04  # pinned: ubuntu-latest moves to Ubuntu 26 from 2026-10-19; v22 built on 24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      APP_SHA: ${{ needs.build.outputs.app_sha }}
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: release
+
+      - name: Publish
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag=${GITHUB_REF#refs/tags/}
+            if [[ "$tag" == *-pre* ]]; then
+              gh release create "$tag" out/*.apk out/SHA256SUMS.txt --title "kuma3 Anki ${tag#v} (test)" --notes-file notes.md --prerelease --latest=false
+            else
+              gh release create "$tag" out/*.apk out/SHA256SUMS.txt --title "kuma3 Anki ${tag#v}" --notes-file notes.md --latest
+            fi
+          else
+            gh release delete kuma3-dev --yes --cleanup-tag 2>/dev/null || true
+            gh release create kuma3-dev out/*.apk out/SHA256SUMS.txt --target "$APP_SHA" --prerelease --latest=false \
+              --title "kuma3 Anki (development build)" --notes-file notes.md
+          fi

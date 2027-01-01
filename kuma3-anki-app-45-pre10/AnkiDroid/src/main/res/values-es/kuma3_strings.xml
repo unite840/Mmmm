@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="kuma3_cal_fsrs">FSRS se está evaluando con repasos con los que no se entrenó (una vez por pliegue de prueba, como en el escritorio). Tiempo restante: %s.</string>
+    <string name="kuma3_cal_rwkv">RWKV está recorriendo todo tu historial una vez (%1$d%%). Tiempo restante: %2$s. Hasta que termine, los mazos con orden RWKV-Instant no muestran repasos; puedes salir de las estadísticas.</string>
+    <string name="kuma3_cal_rwkv_wait">Esperando a que RWKV termine de cargar (%d%%).</string>
+    <string name="kuma3_cal_confirm">Para su línea, RWKV tiene que recorrer todo tu historial una vez: %s. Hasta que termine, los mazos con orden RWKV-Instant no muestran repasos; puedes salir de las estadísticas. Se guarda después.</string>
+    <string name="kuma3_cal_start" maxLength="41">Empezar</string>
+    <string name="kuma3_cal_minutes">unos %d min</string>
+    <string name="kuma3_cal_under_minute">menos de un minuto</string>
+    <string name="kuma3_cal_failed">No se pudo hacer la calibración. Cierra kuma3 del todo y ábrelo de nuevo para reintentarlo.</string>
+    <string name="kuma3_settings_summary">Mapa de calor • Tiempo por mazo • Clasificación • RWKV • Actualizaciones</string>
+    <string name="kuma3_pref_deck_list">Lista de mazos</string>
+    <string name="kuma3_pref_heatmap">Mapa de calor de repasos</string>
+    <string name="kuma3_pref_heatmap_summary">Un año o un mes de repasos hechos y tarjetas pendientes, debajo de los mazos. Se muestra mientras el Bosque de la memoria está desactivado</string>
+    <string name="kuma3_pref_forest_category">Bosque de la memoria</string>
+    <string name="kuma3_pref_forest">Bosque de la memoria</string>
+    <string name="kuma3_pref_forest_summary">Un bosque que crece con tu estudio, y su mapa de calor, debajo de los mazos en lugar del mapa de calor de repasos. Memory Forest de Barak Levy (MIT)</string>
+    <string name="kuma3_pref_forest_scenery">Paisaje</string>
+    <string name="kuma3_pref_forest_nature">Naturaleza</string>
+    <string name="kuma3_nature_customize">Personalizar %1$s ›</string>
+    <string name="kuma3_nature_customize_mix">Tu propia mezcla, a partir de %1$s ›</string>
+    <string name="kuma3_nature_title">Personalizar %1$s</string>
+    <string name="kuma3_nature_title_mix">Tu propia mezcla, a partir de %1$s</string>
+    <string name="kuma3_nature_note_own">Cambia aquí lo que quieras para crear tu propia mezcla.</string>
+    <string name="kuma3_nature_note_mix">Restablece una fila para recuperar la opción del propio nivel.</string>
+    <string name="kuma3_nature_fire">Incendio</string>
+    <string name="kuma3_nature_asteroid">Asteroide</string>
+    <string name="kuma3_nature_ponds">Estanques</string>
+    <string name="kuma3_nature_ponds_note">Una semana o más sin estudiar deja un estanque. No se pierde nada.</string>
+    <string name="kuma3_nature_breaks_out_after">Se declara tras</string>
+    <string name="kuma3_nature_goes_out_after">Se apaga tras</string>
+    <string name="kuma3_nature_strikes_after">Impacta tras</string>
+    <string name="kuma3_nature_smoke_hint">El día anterior sale humo, como aviso.</string>
+    <string name="kuma3_nature_asteroid_hint">Espera en el cielo como aviso, más cerca cada día que faltas. Un repaso lo aleja.</string>
+    <string name="kuma3_nature_crows">Cuervos en las sanguijuelas</string>
+    <string name="kuma3_nature_crows_hint">El «Umbral para olvidadas» de Anki, en Opciones del mazo, decide cuándo una tarjeta es una sanguijuela.</string>
+    <string name="kuma3_nature_grass">Hierba alta</string>
+    <string name="kuma3_nature_after">Tras</string>
+    <string name="kuma3_nature_tumbleweeds">Plantas rodadoras</string>
+    <string name="kuma3_nature_tumbleweeds_hint">Cuando tus repasos atrasados llegan al doble de lo que sueles hacer en un día.</string>
+    <string name="kuma3_nature_restart">Empezar de nuevo desde %1$s</string>
+    <string name="kuma3_nature_changed">%1$s · %2$s: %3$d</string>
+    <plurals name="kuma3_nature_days_without_reviews">
+        <item quantity="one">%d día sin repasos</item>
+        <item quantity="other">%d días sin repasos</item>
+    </plurals>
+    <plurals name="kuma3_nature_days_without_new_cards">
+        <item quantity="one">%d día sin tarjetas nuevas</item>
+        <item quantity="other">%d días sin tarjetas nuevas</item>
+    </plurals>
+    <plurals name="kuma3_nature_days_of_study">
+        <item quantity="one">%d día de estudio</item>
+        <item quantity="other">%d días de estudio</item>
+    </plurals>
+    <string-array name="kuma3_forest_nature_notes">
+        <item>Si faltas un día, no se pierde nada. Una semana o más sin estudiar deja un estanque en el bosque.</item>
+        <item>Si faltas 2 días seguidos, sale humo como aviso. Si faltas uno más, se extiende un incendio hasta que 7 días de estudio lo apagan.</item>
+        <item>Si faltas un día de repasos, un asteroide espera en el cielo e impacta cuando termina el día de Anki, a menos que repases. Un bosque nuevo crece desde su cráter.</item>
+    </string-array>
+    <string-array name="kuma3_forest_nature_labels">
+        <item>Apacible</item>
+        <item>Salvaje</item>
+        <item>Implacable</item>
+    </string-array>
+    <string name="kuma3_pref_forest_sky_clock">El cielo sigue la hora</string>
+    <string name="kuma3_pref_forest_sky_clock_summary">Amanecer, día, hora dorada, atardecer y noche a tu hora. Desactivado: cada paisaje mantiene su propia hora</string>
+    <string name="kuma3_pref_forest_from">Contar desde</string>
+    <string name="kuma3_pref_forest_from_summary">El estudio anterior al %s no cuenta en el bosque, los días con estudio ni la racha</string>
+    <string name="kuma3_pref_forest_everything">Todo cuenta</string>
+    <string name="kuma3_pref_forest_everything_button">Todo</string>
+    <string name="kuma3_pref_forest_keep_trees">Conservar los árboles anteriores</string>
+    <string name="kuma3_pref_forest_keep_trees_summary">Los árboles anteriores al día de \'Contar desde\' se quedan; solo los estanques, los animales y los recuentos empiezan ahí</string>
+    <string name="kuma3_pref_forest_streak_start">La racha empieza ese día</string>
+    <string name="kuma3_pref_forest_streak_start_summary">Desactivado: una racha puede seguir desde días anteriores al día de \'Contar desde\'</string>
+    <string name="kuma3_pref_forest_week">Semana de estudio</string>
+    <string-array name="kuma3_forest_week_labels">
+        <item>7 días a la semana</item>
+        <item>6 días a la semana</item>
+        <item>5 días a la semana</item>
+    </string-array>
+    <plurals name="kuma3_forest_trees">
+        <item quantity="one">Bosque de la memoria: %d árbol</item>
+        <item quantity="other">Bosque de la memoria: %d árboles</item>
+        <item quantity="many">Bosque de la memoria: %d árboles</item>
+    </plurals>
+    <string name="kuma3_marks_dialog_title">Marcar un día</string>
+    <string name="kuma3_marks_add">+ Marcar un día</string>
+    <string name="kuma3_marks_name_hint">Nombre (opcional)</string>
+    <string name="kuma3_marks_remove">Quitar marca</string>
+    <string name="kuma3_marks_removed">Marca quitada</string>
+    <string name="kuma3_marks_sync">Los días marcados se sincronizan con tu colección.</string>
+    <string-array name="kuma3_marks_icon_names">
+        <item>Chincheta</item>
+        <item>Examen</item>
+        <item>Viaje</item>
+        <item>Cumpleaños</item>
+        <item>Estrella</item>
+        <item>Corazón</item>
+        <item>Hecho</item>
+        <item>Enfermo</item>
+    </string-array>
+    <string name="kuma3_pref_deck_times">Tiempo por mazo</string>
+    <string name="kuma3_pref_deck_times_summary">El tiempo respondido hoy en cada fila de mazo</string>
+    <string name="kuma3_pref_leaderboard_signed_in">Sesión iniciada como %s. Apagado oculta la tabla y deja de subir datos; la sesión se mantiene.</string>
+    <string name="kuma3_pref_leaderboard_signed_out">La tabla del complemento Anki Leaderboard (un cliente no oficial de su servidor). Inicia sesión desde el menú de la lista de mazos.</string>
+    <string name="kuma3_pref_lofi">Botón de lofi</string>
+    <string name="kuma3_pref_lofi_summary">Música lofi mientras estudias: toca los auriculares en la lista de mazos o en el repaso; mantén pulsado para pistas, volumen y fuentes</string>
+    <string name="kuma3_pref_rwkv_forecast">Pronóstico de RWKV</string>
+    <string name="kuma3_pref_rwkv_forecast_summary">Debajo de \'Estudiado hoy\': tarjetas de repaso pendientes, añadidas por el mínimo diario, cerca del límite y seguras ahora, y cuántas más vencen en 1 h, en 3 h y para mañana. No se muestra con más de 3000 tarjetas de repaso (demasiado lento)</string>
+    <string name="kuma3_pref_rwkv_forecast_graph">Gráfico del pronóstico de RWKV</string>
+    <string name="kuma3_pref_rwkv_forecast_graph_summary">Debajo del mapa de calor: un punto por cada tarjeta de repaso según su recuerdo actual, con los colores de los conteos del pronóstico. Tampoco se muestra con más de 3000 tarjetas de repaso</string>
+    <string name="kuma3_pref_rwkv_toast">Mensaje \'Reconstruyendo RWKV\'</string>
+    <string name="kuma3_pref_rwkv_toast_summary">Se muestra cuando se reconstruye el estado de RWKV (primer inicio, después de una actualización), y una notificación cuando está listo</string>
+    <string name="kuma3_pref_rwkv_model">Modelo RWKV</string>
+    <string name="kuma3_pref_rwkv_model_summary">%s. Los tamaños de modelo del fork de escritorio, también en Opciones del mazo > RWKV > Avanzado. Esta elección es local. Al cambiarla se reconstruye el estado de RWKV a partir del historial de repasos</string>
+    <string name="kuma3_pref_rwkv_single_model">Usar un solo modelo para RWKV</string>
+    <string name="kuma3_pref_rwkv_single_model_summary">Cuando tus ajustes usan RWKV-Instant y RWKV-Curve, cada uno usa normalmente su propio modelo del tamaño elegido. Activado: el modelo Curve del tamaño para ambos, menos memoria, predicciones Instant un poco menos precisas</string>
+    <string name="kuma3_about_rwkv_models">Modelos RWKV</string>
+    <string name="kuma3_about_rwkv_size">%1$s: %2$s de dos cabezas, %3$s solo Instant</string>
+    <string name="kuma3_about_rwkv_size_in_use">%1$s (en uso): %2$s de dos cabezas, %3$s solo Instant</string>
+    <string-array name="kuma3_rwkv_model_labels">
+        <item>Grande (más preciso, más memoria)</item>
+        <item>Pequeño (predeterminado)</item>
+        <item>Diminuto (menos memoria)</item>
+    </string-array>
+    <string name="kuma3_pref_reviewer">Repaso</string>
+    <string name="kuma3_pref_answer_fade">Botones de respuesta graduales</string>
+    <string name="kuma3_pref_answer_fade_summary">Después de Mostrar respuesta, los botones de respuesta aparecen poco a poco (200 ms). Apagado: aparecen de inmediato</string>
+
+    <string name="kuma3_leaderboard">Clasificación</string>
+    <string name="kuma3_custom_study">Estudio personalizado</string>
+
+    <string name="kuma3_pref_updates">Actualizaciones</string>
+    <string name="kuma3_pref_update_check">Buscar actualizaciones</string>
+    <string name="kuma3_pref_update_check_summary">Una vez al día, pregunta a GitHub si hay una versión más nueva de kuma3 Anki y ofrece instalarla</string>
+    <string name="kuma3_pref_update_now">Buscar ahora</string>
+    <string name="kuma3_pref_update_now_summary">Esta versión: %1$s, %2$s</string>
+    <string name="kuma3_pref_update_debug">%s. Versión de depuración: las actualizaciones vienen del PC (adb)</string>
+    <string name="kuma3_update_check_failed">No se pudo buscar actualizaciones: %s</string>
+    <string name="kuma3_update_up_to_date">kuma3 Anki está al día</string>
+    <string name="kuma3_update_available">%s está disponible</string>
+    <string name="kuma3_update_install">Actualizar</string>
+    <string name="kuma3_update_later">Más tarde</string>
+    <string name="kuma3_update_allow_installs">Permite que kuma3 Anki instale actualizaciones y vuelve: se te ofrecerá la actualización otra vez</string>
+    <string name="kuma3_update_downloading">Descargando %s</string>
+    <string name="kuma3_update_download_failed">Falló la descarga: %s</string>
+    <string name="kuma3_update_damaged">el archivo descargado está dañado</string>
+
+
+    <string name="kuma3_lb_reviews">Repasos</string>
+    <string name="kuma3_lb_time">Tiempo</string>
+    <string name="kuma3_lb_streak">Racha</string>
+    <string name="kuma3_lb_past_31_days">Últimos 31 días</string>
+    <string name="kuma3_lb_retention">Retención</string>
+    <string name="kuma3_lb_retention_short">Ret. %</string>
+    <string name="kuma3_lb_country">País</string>
+    <string name="kuma3_lb_loading">Clasificación…</string>
+    <string name="kuma3_lb_username_hint">Usuario de Leaderboard</string>
+    <string name="kuma3_lb_password_hint">Contraseña</string>
+    <string name="kuma3_lb_sign_in">Iniciar sesión</string>
+    <string name="kuma3_lb_refresh">Actualizar</string>
+    <string name="kuma3_lb_sign_out">Cerrar sesión</string>
+    <string name="kuma3_lb_users_home_title">Usuarios en la pantalla principal</string>
+    <string name="kuma3_lb_users_home_message">Cuántas filas muestra la tabla debajo de los mazos (de 1 a %d).</string>
+    <string name="kuma3_lb_settings">Ajustes</string>
+    <string name="kuma3_lb_settings_title">Ajustes de la clasificación</string>
+    <string name="kuma3_lb_account">Cuenta</string>
+    <string name="kuma3_lb_signed_in_sub">%s · sesión iniciada</string>
+    <string name="kuma3_lb_not_signed_in">Sin iniciar sesión</string>
+    <string name="kuma3_lb_none">Ninguno</string>
+    <string name="kuma3_lb_friends_hidden">%1$d amigos · %2$d ocultos</string>
+    <string name="kuma3_lb_profile">Perfil</string>
+    <string name="kuma3_lb_profile_sub">Icono y biografía</string>
+    <string name="kuma3_lb_home_box">Pantalla principal</string>
+    <string name="kuma3_lb_tab_home">Pestaña en la pantalla principal</string>
+    <string name="kuma3_lb_users_shown">Usuarios mostrados</string>
+    <string name="kuma3_lb_keep_in_view">Mantenerme a la vista</string>
+    <string name="kuma3_lb_keep_in_view_sub">Mostrar las filas a mi alrededor cuando no estoy entre los primeros</string>
+    <string name="kuma3_lb_medals_names">Medallas junto a los nombres</string>
+    <string name="kuma3_lb_columns">Columnas</string>
+    <string name="kuma3_lb_columns_title">Columnas que mostrar</string>
+    <string name="kuma3_lb_sync">Sincronización</string>
+    <string name="kuma3_lb_upload_after">Subir tras los repasos</string>
+    <string name="kuma3_lb_upload_after_sub">Como mucho una vez por minuto y en cada sincronización</string>
+    <string name="kuma3_lb_scope_country">País · %s</string>
+    <string name="kuma3_lb_scope_group">Grupos · %s</string>
+    <string name="kuma3_lb_scope_league">Liga · %s</string>
+    <string name="kuma3_lb_email">Correo electrónico</string>
+    <string name="kuma3_lb_create_account">Crear una cuenta</string>
+    <string name="kuma3_lb_same_account">La misma cuenta que el complemento de escritorio Anki Leaderboard. Tu nombre de usuario es público.</string>
+    <string name="kuma3_lb_signed_in">Sesión iniciada</string>
+    <string name="kuma3_lb_signed_up">Cuenta creada</string>
+    <string name="kuma3_lb_create_instead">Crear una cuenta</string>
+    <string name="kuma3_lb_sign_in_instead">Iniciar sesión</string>
+    <string name="kuma3_lb_forgot">¿Olvidaste la contraseña?</string>
+    <string name="kuma3_lb_send">Enviar</string>
+    <string name="kuma3_lb_email_sent">Correo enviado</string>
+    <string name="kuma3_lb_new_username">Nuevo nombre de usuario</string>
+    <string name="kuma3_lb_change_username">Cambiar el nombre de usuario</string>
+    <string name="kuma3_lb_change_username_warning">Si alguien te añadió como amigo, tendrá que volver a añadirte cuando cambies tu nombre de usuario.</string>
+    <string name="kuma3_lb_change">Cambiar</string>
+    <string name="kuma3_lb_username_changed">Nombre de usuario cambiado</string>
+    <string name="kuma3_lb_delete_account">Eliminar la cuenta</string>
+    <string name="kuma3_lb_delete_message">¿Eliminar a %s? Esto borra, para todos:\n• tu puesto en todas las clasificaciones\n• tu pertenencia a grupos y tus cargos de administrador\n• tus medallas y tu historial de ligas\n• tu icono, tu biografía y tus amigos\n\nTus tarjetas y repasos en kuma3 se quedan. No se puede deshacer.</string>
+    <string name="kuma3_lb_delete">Eliminar cuenta</string>
+    <string name="kuma3_lb_search_groups">Buscar en todos los grupos</string>
+    <string name="kuma3_lb_my_groups">Mis grupos</string>
+    <string name="kuma3_lb_create_group">Crear grupo</string>
+    <string name="kuma3_lb_join">Unirme</string>
+    <string name="kuma3_lb_joined">Te has unido</string>
+    <string name="kuma3_lb_group_password">Contraseña del grupo</string>
+    <string name="kuma3_lb_join_title">Unirse al grupo</string>
+    <string name="kuma3_lb_join_message">¿Unirte a %s? Si tiene contraseña, pídesela a su administrador.</string>
+    <string name="kuma3_lb_group_name">Nombre del grupo</string>
+    <string name="kuma3_lb_group_password_optional">Contraseña (opcional)</string>
+    <string name="kuma3_lb_repeat_password">Repite la contraseña</string>
+    <string name="kuma3_lb_create_group_note">Público: cualquiera puede encontrarlo en la búsqueda. Deja la contraseña vacía para que cualquiera pueda unirse. Serás su administrador.</string>
+    <string name="kuma3_lb_create">Crear</string>
+    <string name="kuma3_lb_passwords_differ">Las contraseñas no coinciden.</string>
+    <string name="kuma3_lb_group_created">Grupo creado</string>
+    <string name="kuma3_lb_change_group_password">Cambiar la contraseña del grupo</string>
+    <string name="kuma3_lb_change_group_password_sub">Los miembros que ya se unieron se quedan</string>
+    <string name="kuma3_lb_add_admin">Añadir administrador</string>
+    <string name="kuma3_lb_add_admin_sub">Elige a un miembro</string>
+    <string name="kuma3_lb_members_title">Miembros</string>
+    <string name="kuma3_lb_leave_group">Salir del grupo</string>
+    <string name="kuma3_lb_leave_message">¿Salir de %s?</string>
+    <string name="kuma3_lb_leave">Salir</string>
+    <string name="kuma3_lb_old_password">Contraseña actual</string>
+    <string name="kuma3_lb_new_password">Contraseña nueva</string>
+    <string name="kuma3_lb_group_updated">Grupo actualizado</string>
+    <string name="kuma3_lb_add">Añadir</string>
+    <string name="kuma3_lb_search_users">Buscar usuarios</string>
+    <string name="kuma3_lb_friends_count">Amigos · %d</string>
+    <string name="kuma3_lb_hidden_screen">Personas ocultas</string>
+    <string name="kuma3_lb_hidden_note">Las personas ocultas no aparecen en ninguna clasificación ni en la pantalla principal. No se les avisa.</string>
+    <string name="kuma3_lb_unhide">Mostrar</string>
+    <string name="kuma3_lb_unhidden">%s vuelve a las clasificaciones</string>
+    <string name="kuma3_lb_bio">Biografía</string>
+    <string name="kuma3_lb_preview">Vista previa en tu fila</string>
+    <string name="kuma3_lb_pick_picture">Toca el icono para elegir una imagen</string>
+    <string name="kuma3_lb_retry">Reintentar</string>
+    <string name="kuma3_lb_save">Guardar</string>
+    <string name="kuma3_lb_saved">Guardado</string>
+    <string name="kuma3_lb_icon_uploaded">Icono subido</string>
+    <string name="kuma3_lb_streak_title">%d días seguidos</string>
+    <string name="kuma3_lb_streak_keep">¡Sigue así, %s!</string>
+    <string name="kuma3_lb_share_picture">Compartir imagen</string>
+    <string name="kuma3_lb_chat">Chat</string>
+    <plurals name="kuma3_lb_members">
+        <item quantity="one">%d miembro</item>
+        <item quantity="many">%d miembros</item>
+        <item quantity="other">%d miembros</item>
+    </plurals>
+    <plurals name="kuma3_lb_groups_found">
+        <item quantity="one">%d grupo</item>
+        <item quantity="many">%d grupos</item>
+        <item quantity="other">%d grupos</item>
+    </plurals>
+    <plurals name="kuma3_lb_streak_years">
+        <item quantity="one">¡Es %d año!</item>
+        <item quantity="many">¡Son %d años!</item>
+        <item quantity="other">¡Son %d años!</item>
+    </plurals>
+    <string name="kuma3_lb_global">Global</string>
+    <string name="kuma3_lb_friends">Amigos</string>
+    <string name="kuma3_lb_groups">Grupos</string>
+    <string name="kuma3_lb_league">Liga</string>
+    <string name="kuma3_lb_countries">Países</string>
+    <string name="kuma3_lb_subtitle">%1$s · sincronizado %2$s</string>
+    <string name="kuma3_lb_synced">Sincronizado %s</string>
+    <string name="kuma3_lb_friends_empty">Aún no tienes amigos. Toca un nombre en cualquier clasificación y elige Añadir amigo.</string>
+    <string name="kuma3_lb_no_groups">Todavía no estás en ningún grupo. Únete a uno con el complemento Leaderboard o en la web.</string>
+    <string name="kuma3_lb_country_footer">%1$d personas en %2$s · %3$d han estudiado hoy</string>
+    <string name="kuma3_lb_countries_footer">Repasos de hoy de todos en cada país · %d países</string>
+    <string name="kuma3_lb_season_ends">termina el %s</string>
+    <string name="kuma3_lb_season_you">eres el n.º %1$d de %2$d</string>
+    <string name="kuma3_lb_league_empty">Nadie de esta liga ha estudiado todavía.</string>
+    <string name="kuma3_lb_user">Usuario</string>
+    <string name="kuma3_lb_users">Usuarios</string>
+    <string name="kuma3_lb_per_user">Por usuario</string>
+    <string name="kuma3_lb_xp">XP</string>
+    <string name="kuma3_lb_promotion">↑ Ascenso · los %1$d primeros suben a %2$s</string>
+    <string name="kuma3_lb_relegation">↓ Descenso · los %1$d últimos bajan a %2$s</string>
+    <string name="kuma3_lb_stay">Se quedan en %s</string>
+    <string name="kuma3_lb_hidden">%s está oculto en las clasificaciones</string>
+    <string name="kuma3_lb_report_hint">¿Por qué denuncias a esta persona?</string>
+    <string name="kuma3_lb_report_title">Denunciar a %s</string>
+    <string name="kuma3_lb_report_send">Enviar</string>
+    <string name="kuma3_lb_reported">Has denunciado a %s</string>
+    <string name="kuma3_lb_league_of">Liga %s</string>
+    <string name="kuma3_lb_studied_today">Ha estudiado hoy</string>
+    <string name="kuma3_lb_last_studied">Último estudio: %s</string>
+    <string name="kuma3_lb_today">Hoy</string>
+    <string name="kuma3_lb_medals_title">Medallas</string>
+    <string name="kuma3_lb_remove_friend">Quitar amigo</string>
+    <string name="kuma3_lb_add_friend">Añadir amigo</string>
+    <string name="kuma3_lb_hide">Ocultar</string>
+    <string name="kuma3_lb_report">Denunciar</string>
+    <string name="kuma3_lb_hidden_people">Personas ocultas: %d</string>
+    <string name="kuma3_lb_hidden_none">No hay nadie oculto.</string>
+    <string name="kuma3_lb_open">Abrir clasificación</string>
+
+    <string name="kuma3_heatmap_six_months">6 meses</string>
+    <string name="kuma3_heatmap_month">Mes</string>
+    <string name="kuma3_heatmap_today">Hoy</string>
+    <string name="kuma3_heatmap_daily_average">Promedio diario</string>
+    <string name="kuma3_heatmap_days_learned">Días con estudio</string>
+    <string name="kuma3_heatmap_longest_streak">Racha más larga</string>
+    <string name="kuma3_heatmap_current_streak">Racha actual</string>
+    <string name="kuma3_heatmap_no_reviews_on">Sin repasos el %s</string>
+    <string name="kuma3_heatmap_nothing_due_on">Nada pendiente el %s</string>
+    <string name="kuma3_forecast_below_target">%d bajo el objetivo</string>
+    <string name="kuma3_forecast_ready">%d listas</string>
+    <string name="kuma3_forecast_waiting">%d en espera</string>
+    <string name="kuma3_forecast_below_minimum">%d bajo el mínimo</string>
+    <string name="kuma3_forecast_close">%d cerca</string>
+    <string name="kuma3_forecast_safe">%d seguras</string>
+    <string name="kuma3_forecast_if_you_stop">Si paras ahora: </string>
+    <string name="kuma3_forecast_in_1h">+%d en 1 h</string>
+    <string name="kuma3_forecast_in_3h">+%d en 3 h</string>
+    <string name="kuma3_forecast_by_tomorrow">%d para mañana</string>
+    <string name="kuma3_forecast_with_minimum"> (%d con el mínimo)</string>
+    <string name="kuma3_forecast_graph_caption">Recuerdo RWKV ahora · línea roja = retención deseada</string>
+    <string name="kuma3_lofi">Lofi</string>
+    <string name="kuma3_lofi_tooltip">Lofi (mantén pulsado: opciones)</string>
+    <string name="kuma3_lofi_tooltip_track">Lofi: %s</string>
+    <string name="kuma3_lofi_nothing_playing">No suena nada</string>
+    <string name="kuma3_lofi_volume">Volumen</string>
+    <string name="kuma3_lofi_next">Siguiente pista</string>
+    <string name="kuma3_lofi_downloads">Descargas…</string>
+    <string name="kuma3_lofi_pause">Pausa</string>
+    <string name="kuma3_lofi_play">Reproducir</string>
+    <string name="kuma3_lofi_nothing_downloaded">Todavía no hay nada descargado</string>
+    <string name="kuma3_lofi_source_chillhop">Chillhop (en línea)</string>
+    <string name="kuma3_lofi_source_lofigirl">Lofi Girl (en línea)</string>
+    <string name="kuma3_lofi_source_downloaded">Descargadas (sin conexión)</string>
+    <string name="kuma3_lofi_source_folder">Mi carpeta</string>
+    <string name="kuma3_lofi_downloaded">Descargada</string>
+    <string name="kuma3_lofi_download_chillhop">%d pistas de Chillhop</string>
+    <string name="kuma3_lofi_download_lofigirl">%d pistas de Lofi Girl</string>
+    <string name="kuma3_lofi_download_title">Descargar para usar sin conexión (%d descargadas)</string>
+    <string name="kuma3_lofi_downloading">Descargando %1$d pistas. Después elige “%2$s”.</string>
+    <string name="kuma3_lofi_delete_downloads">Borrar descargas</string>
+    <string name="kuma3_undo_nothing_left">No queda nada que deshacer en este repaso</string>
+    <string name="kuma3_type_in_card">Para escribir en esta tarjeta, activa “%s”</string>
+    <string name="kuma3_turn_on">Activar</string>
+    <plurals name="kuma3_heatmap_reviews">
+        <item quantity="one">%s repaso</item>
+        <item quantity="other">%s repasos</item>
+        <item quantity="many">%s repasos</item>
+    </plurals>
+    <plurals name="kuma3_heatmap_days">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+        <item quantity="many">%d días</item>
+    </plurals>
+    <plurals name="kuma3_heatmap_reviews_on">
+        <item quantity="one">%1$s repaso el %2$s</item>
+        <item quantity="other">%1$s repasos el %2$s</item>
+        <item quantity="many">%1$s repasos el %2$s</item>
+    </plurals>
+    <plurals name="kuma3_heatmap_due_on">
+        <item quantity="one">%1$s tarjeta pendiente el %2$s</item>
+        <item quantity="other">%1$s tarjetas pendientes el %2$s</item>
+        <item quantity="many">%1$s tarjetas pendientes el %2$s</item>
+    </plurals>
+    <string name="kuma3_crash_title">kuma3 se cerró inesperadamente</string>
+    <string name="kuma3_crash_message">Se guardó un registro del fallo. Puedes copiarlo o compartirlo para que se pueda corregir.</string>
+    <string name="kuma3_crash_copy" maxLength="41">Copiar</string>
+    <string name="kuma3_crash_share" maxLength="41">Compartir</string>
+    <string name="kuma3_crash_close" maxLength="41">Cerrar</string>
+    <string name="kuma3_crash_copied">Registro copiado</string>
+    <string name="kuma3_crash_copy_failed">No se pudo copiar el registro</string>
+    <string name="kuma3_crash_none">No hay ningún fallo guardado</string>
+    <string name="kuma3_crash_share_failed">No se pudo compartir el registro</string>
+    <string name="kuma3_crash_log_entry">Registro de fallos</string>
+    <string name="kuma3_rwkv_log_title">RWKV no pudo cargar</string>
+    <string name="kuma3_rwkv_log_message">Los mazos con orden RWKV-Instant no muestran repasos hasta que RWKV cargue (desactiva ese orden en las opciones del mazo para repasar por fecha). Se guardó un registro de RWKV: cópialo o compártelo con quien te ayude con kuma3 para que se pueda corregir.</string>
+    <string name="kuma3_rwkv_reviews_waiting">RWKV aún no está listo: los repasos de este mazo aparecen cuando lo esté.</string>
+    <string name="kuma3_rwkv_reviews_failed">RWKV no pudo cargar: este mazo no muestra repasos. Desactiva el orden RWKV-Instant en las opciones del mazo para repasar por fecha.</string>
+    <plurals name="kuma3_decks_done">
+        <item quantity="one">▸ %d mazo terminado por hoy</item>
+        <item quantity="other">▸ %d mazos terminados por hoy</item>
+        <item quantity="many">▸ %d mazos terminados por hoy</item>
+    </plurals>
+    <plurals name="kuma3_decks_done_hide">
+        <item quantity="one">▾ Ocultar %d mazo terminado por hoy</item>
+        <item quantity="other">▾ Ocultar %d mazos terminados por hoy</item>
+        <item quantity="many">▾ Ocultar %d mazos terminados por hoy</item>
+    </plurals>
+</resources>

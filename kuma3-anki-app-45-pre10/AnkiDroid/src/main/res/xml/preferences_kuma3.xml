@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:search="http://schemas.android.com/apk/com.bytehamster.lib.preferencesearch"
+    android:title="kuma3"
+    android:key="@string/kuma3_screen_key">
+    <PreferenceCategory android:title="@string/kuma3_pref_forest_category">
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_forest_key"
+            android:title="@string/kuma3_pref_forest"
+            android:summary="@string/kuma3_pref_forest_summary"
+            android:defaultValue="false" />
+        <ListPreference
+            android:key="@string/kuma3_forest_scenery_key"
+            android:dependency="@string/kuma3_forest_key"
+            android:title="@string/kuma3_pref_forest_scenery"
+            android:defaultValue=""
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:key="@string/kuma3_forest_nature_key"
+            android:dependency="@string/kuma3_forest_key"
+            android:title="@string/kuma3_pref_forest_nature"
+            android:entries="@array/kuma3_forest_nature_labels"
+            android:entryValues="@array/kuma3_forest_nature_values"
+            android:defaultValue="peaceful" />
+        <Preference
+            android:key="@string/kuma3_forest_nature_custom_link_key"
+            android:dependency="@string/kuma3_forest_key"
+            android:fragment="com.ichi2.anki.kuma3.Kuma3NatureFragment"
+            search:ignore="true" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_forest_sky_clock_key"
+            android:dependency="@string/kuma3_forest_key"
+            android:title="@string/kuma3_pref_forest_sky_clock"
+            android:summary="@string/kuma3_pref_forest_sky_clock_summary"
+            android:defaultValue="false" />
+        <Preference
+            android:key="@string/kuma3_forest_from_key"
+            android:dependency="@string/kuma3_forest_key"
+            android:title="@string/kuma3_pref_forest_from" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_forest_keep_trees_key"
+            android:dependency="@string/kuma3_forest_key"
+            android:title="@string/kuma3_pref_forest_keep_trees"
+            android:summary="@string/kuma3_pref_forest_keep_trees_summary"
+            android:defaultValue="false" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_forest_streak_start_key"
+            android:dependency="@string/kuma3_forest_key"
+            android:title="@string/kuma3_pref_forest_streak_start"
+            android:summary="@string/kuma3_pref_forest_streak_start_summary"
+            android:defaultValue="false" />
+        <ListPreference
+            android:key="@string/kuma3_forest_week_key"
+            android:dependency="@string/kuma3_forest_key"
+            android:title="@string/kuma3_pref_forest_week"
+            android:entries="@array/kuma3_forest_week_labels"
+            android:entryValues="@array/kuma3_forest_week_values"
+            android:defaultValue="7"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/kuma3_pref_deck_list">
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_heatmap_key"
+            android:title="@string/kuma3_pref_heatmap"
+            android:summary="@string/kuma3_pref_heatmap_summary"
+            android:defaultValue="true" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_fold_done_key"
+            android:title="@string/kuma3_pref_fold_done"
+            android:summary="@string/kuma3_pref_fold_done_summary"
+            android:defaultValue="true" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_deck_times_key"
+            android:title="@string/kuma3_pref_deck_times"
+            android:summary="@string/kuma3_pref_deck_times_summary"
+            android:defaultValue="true" />
+        <Preference
+            android:key="@string/kuma3_freq_link_key"
+            android:title="@string/kuma3_freq_title"
+            android:summary="@string/kuma3_freq_pref_summary" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_leaderboard_key"
+            android:title="@string/kuma3_leaderboard" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Lofi">
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_lofi_key"
+            android:title="@string/kuma3_pref_lofi"
+            android:summary="@string/kuma3_pref_lofi_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="RWKV">
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_rwkv_forecast_key"
+            android:title="@string/kuma3_pref_rwkv_forecast"
+            android:summary="@string/kuma3_pref_rwkv_forecast_summary"
+            android:defaultValue="true" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_rwkv_forecast_graph_key"
+            android:dependency="@string/kuma3_rwkv_forecast_key"
+            android:title="@string/kuma3_pref_rwkv_forecast_graph"
+            android:summary="@string/kuma3_pref_rwkv_forecast_graph_summary"
+            android:defaultValue="true" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_rwkv_toast_key"
+            android:title="@string/kuma3_pref_rwkv_toast"
+            android:summary="@string/kuma3_pref_rwkv_toast_summary"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="@string/kuma3_rwkv_model_key"
+            android:title="@string/kuma3_pref_rwkv_model"
+            android:entries="@array/kuma3_rwkv_model_labels"
+            android:entryValues="@array/kuma3_rwkv_model_values"
+            android:defaultValue="small"
+            android:summary="@string/kuma3_pref_rwkv_model_summary" />
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_rwkv_single_model_key"
+            android:title="@string/kuma3_pref_rwkv_single_model"
+            android:summary="@string/kuma3_pref_rwkv_single_model_summary"
+            android:defaultValue="false" />
+        <ListPreference
+            android:key="@string/kuma3_rwkv_precision_key"
+            android:title="@string/kuma3_pref_rwkv_precision"
+            android:entries="@array/kuma3_rwkv_precision_labels"
+            android:entryValues="@array/kuma3_rwkv_precision_values"
+            android:defaultValue="compact_lowrank"
+            android:summary="@string/kuma3_pref_rwkv_precision_summary" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/kuma3_pref_reviewer">
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_answer_fade_key"
+            android:title="@string/kuma3_pref_answer_fade"
+            android:summary="@string/kuma3_pref_answer_fade_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/kuma3_pref_updates">
+        <SwitchPreferenceCompat
+            android:key="@string/kuma3_update_check_key"
+            android:title="@string/kuma3_pref_update_check"
+            android:summary="@string/kuma3_pref_update_check_summary"
+            android:defaultValue="true" />
+        <Preference
+            android:key="@string/kuma3_update_now_key"
+            android:title="@string/kuma3_pref_update_now" />
+    </PreferenceCategory>
+</PreferenceScreen>
